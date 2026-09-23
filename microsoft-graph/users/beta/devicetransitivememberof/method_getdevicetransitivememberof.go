@@ -28,7 +28,9 @@ type GetDeviceTransitiveMemberOfOperationOptions struct {
 }
 
 func DefaultGetDeviceTransitiveMemberOfOperationOptions() GetDeviceTransitiveMemberOfOperationOptions {
-	return GetDeviceTransitiveMemberOfOperationOptions{}
+	return GetDeviceTransitiveMemberOfOperationOptions{
+		RetryFunc: client.RetryOn404ConsistencyFailureFunc,
+	}
 }
 
 func (o GetDeviceTransitiveMemberOfOperationOptions) ToHeaders() *client.Headers {

@@ -26,7 +26,9 @@ type GetPermissionGrantPreApprovalPolicyOperationOptions struct {
 }
 
 func DefaultGetPermissionGrantPreApprovalPolicyOperationOptions() GetPermissionGrantPreApprovalPolicyOperationOptions {
-	return GetPermissionGrantPreApprovalPolicyOperationOptions{}
+	return GetPermissionGrantPreApprovalPolicyOperationOptions{
+		RetryFunc: client.RetryOn404ConsistencyFailureFunc,
+	}
 }
 
 func (o GetPermissionGrantPreApprovalPolicyOperationOptions) ToHeaders() *client.Headers {

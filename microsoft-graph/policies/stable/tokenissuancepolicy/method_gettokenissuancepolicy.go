@@ -26,7 +26,9 @@ type GetTokenIssuancePolicyOperationOptions struct {
 }
 
 func DefaultGetTokenIssuancePolicyOperationOptions() GetTokenIssuancePolicyOperationOptions {
-	return GetTokenIssuancePolicyOperationOptions{}
+	return GetTokenIssuancePolicyOperationOptions{
+		RetryFunc: client.RetryOn404ConsistencyFailureFunc,
+	}
 }
 
 func (o GetTokenIssuancePolicyOperationOptions) ToHeaders() *client.Headers {

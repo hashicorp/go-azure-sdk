@@ -28,7 +28,9 @@ type GetRegisteredDeviceOperationOptions struct {
 }
 
 func DefaultGetRegisteredDeviceOperationOptions() GetRegisteredDeviceOperationOptions {
-	return GetRegisteredDeviceOperationOptions{}
+	return GetRegisteredDeviceOperationOptions{
+		RetryFunc: client.RetryOn404ConsistencyFailureFunc,
+	}
 }
 
 func (o GetRegisteredDeviceOperationOptions) ToHeaders() *client.Headers {

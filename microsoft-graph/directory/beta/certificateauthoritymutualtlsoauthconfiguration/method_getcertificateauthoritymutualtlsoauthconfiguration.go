@@ -26,7 +26,9 @@ type GetCertificateAuthorityMutualTlsOauthConfigurationOperationOptions struct {
 }
 
 func DefaultGetCertificateAuthorityMutualTlsOauthConfigurationOperationOptions() GetCertificateAuthorityMutualTlsOauthConfigurationOperationOptions {
-	return GetCertificateAuthorityMutualTlsOauthConfigurationOperationOptions{}
+	return GetCertificateAuthorityMutualTlsOauthConfigurationOperationOptions{
+		RetryFunc: client.RetryOn404ConsistencyFailureFunc,
+	}
 }
 
 func (o GetCertificateAuthorityMutualTlsOauthConfigurationOperationOptions) ToHeaders() *client.Headers {

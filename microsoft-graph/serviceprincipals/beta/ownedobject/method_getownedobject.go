@@ -27,7 +27,9 @@ type GetOwnedObjectOperationOptions struct {
 }
 
 func DefaultGetOwnedObjectOperationOptions() GetOwnedObjectOperationOptions {
-	return GetOwnedObjectOperationOptions{}
+	return GetOwnedObjectOperationOptions{
+		RetryFunc: client.RetryOn404ConsistencyFailureFunc,
+	}
 }
 
 func (o GetOwnedObjectOperationOptions) ToHeaders() *client.Headers {

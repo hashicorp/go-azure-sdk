@@ -27,7 +27,9 @@ type GetDeviceManagementRoleAssignmentPrincipalOperationOptions struct {
 }
 
 func DefaultGetDeviceManagementRoleAssignmentPrincipalOperationOptions() GetDeviceManagementRoleAssignmentPrincipalOperationOptions {
-	return GetDeviceManagementRoleAssignmentPrincipalOperationOptions{}
+	return GetDeviceManagementRoleAssignmentPrincipalOperationOptions{
+		RetryFunc: client.RetryOn404ConsistencyFailureFunc,
+	}
 }
 
 func (o GetDeviceManagementRoleAssignmentPrincipalOperationOptions) ToHeaders() *client.Headers {

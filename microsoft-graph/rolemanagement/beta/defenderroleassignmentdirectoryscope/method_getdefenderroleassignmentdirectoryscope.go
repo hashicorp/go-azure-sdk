@@ -27,7 +27,9 @@ type GetDefenderRoleAssignmentDirectoryScopeOperationOptions struct {
 }
 
 func DefaultGetDefenderRoleAssignmentDirectoryScopeOperationOptions() GetDefenderRoleAssignmentDirectoryScopeOperationOptions {
-	return GetDefenderRoleAssignmentDirectoryScopeOperationOptions{}
+	return GetDefenderRoleAssignmentDirectoryScopeOperationOptions{
+		RetryFunc: client.RetryOn404ConsistencyFailureFunc,
+	}
 }
 
 func (o GetDefenderRoleAssignmentDirectoryScopeOperationOptions) ToHeaders() *client.Headers {

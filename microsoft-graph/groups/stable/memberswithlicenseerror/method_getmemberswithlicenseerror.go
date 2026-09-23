@@ -28,7 +28,9 @@ type GetMembersWithLicenseErrorOperationOptions struct {
 }
 
 func DefaultGetMembersWithLicenseErrorOperationOptions() GetMembersWithLicenseErrorOperationOptions {
-	return GetMembersWithLicenseErrorOperationOptions{}
+	return GetMembersWithLicenseErrorOperationOptions{
+		RetryFunc: client.RetryOn404ConsistencyFailureFunc,
+	}
 }
 
 func (o GetMembersWithLicenseErrorOperationOptions) ToHeaders() *client.Headers {

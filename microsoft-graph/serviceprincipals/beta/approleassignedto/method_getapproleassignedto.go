@@ -26,7 +26,9 @@ type GetAppRoleAssignedToOperationOptions struct {
 }
 
 func DefaultGetAppRoleAssignedToOperationOptions() GetAppRoleAssignedToOperationOptions {
-	return GetAppRoleAssignedToOperationOptions{}
+	return GetAppRoleAssignedToOperationOptions{
+		RetryFunc: client.RetryOn404ConsistencyFailureFunc,
+	}
 }
 
 func (o GetAppRoleAssignedToOperationOptions) ToHeaders() *client.Headers {

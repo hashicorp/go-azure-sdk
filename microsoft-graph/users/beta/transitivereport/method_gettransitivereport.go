@@ -28,7 +28,9 @@ type GetTransitiveReportOperationOptions struct {
 }
 
 func DefaultGetTransitiveReportOperationOptions() GetTransitiveReportOperationOptions {
-	return GetTransitiveReportOperationOptions{}
+	return GetTransitiveReportOperationOptions{
+		RetryFunc: client.RetryOn404ConsistencyFailureFunc,
+	}
 }
 
 func (o GetTransitiveReportOperationOptions) ToHeaders() *client.Headers {

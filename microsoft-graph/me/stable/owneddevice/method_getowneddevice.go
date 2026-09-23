@@ -28,7 +28,9 @@ type GetOwnedDeviceOperationOptions struct {
 }
 
 func DefaultGetOwnedDeviceOperationOptions() GetOwnedDeviceOperationOptions {
-	return GetOwnedDeviceOperationOptions{}
+	return GetOwnedDeviceOperationOptions{
+		RetryFunc: client.RetryOn404ConsistencyFailureFunc,
+	}
 }
 
 func (o GetOwnedDeviceOperationOptions) ToHeaders() *client.Headers {

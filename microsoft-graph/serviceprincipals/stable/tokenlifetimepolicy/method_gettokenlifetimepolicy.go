@@ -26,7 +26,9 @@ type GetTokenLifetimePolicyOperationOptions struct {
 }
 
 func DefaultGetTokenLifetimePolicyOperationOptions() GetTokenLifetimePolicyOperationOptions {
-	return GetTokenLifetimePolicyOperationOptions{}
+	return GetTokenLifetimePolicyOperationOptions{
+		RetryFunc: client.RetryOn404ConsistencyFailureFunc,
+	}
 }
 
 func (o GetTokenLifetimePolicyOperationOptions) ToHeaders() *client.Headers {

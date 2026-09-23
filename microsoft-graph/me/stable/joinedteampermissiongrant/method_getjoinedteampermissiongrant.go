@@ -26,7 +26,9 @@ type GetJoinedTeamPermissionGrantOperationOptions struct {
 }
 
 func DefaultGetJoinedTeamPermissionGrantOperationOptions() GetJoinedTeamPermissionGrantOperationOptions {
-	return GetJoinedTeamPermissionGrantOperationOptions{}
+	return GetJoinedTeamPermissionGrantOperationOptions{
+		RetryFunc: client.RetryOn404ConsistencyFailureFunc,
+	}
 }
 
 func (o GetJoinedTeamPermissionGrantOperationOptions) ToHeaders() *client.Headers {

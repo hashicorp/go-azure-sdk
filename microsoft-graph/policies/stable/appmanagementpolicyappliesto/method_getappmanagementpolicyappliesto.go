@@ -27,7 +27,9 @@ type GetAppManagementPolicyAppliesToOperationOptions struct {
 }
 
 func DefaultGetAppManagementPolicyAppliesToOperationOptions() GetAppManagementPolicyAppliesToOperationOptions {
-	return GetAppManagementPolicyAppliesToOperationOptions{}
+	return GetAppManagementPolicyAppliesToOperationOptions{
+		RetryFunc: client.RetryOn404ConsistencyFailureFunc,
+	}
 }
 
 func (o GetAppManagementPolicyAppliesToOperationOptions) ToHeaders() *client.Headers {

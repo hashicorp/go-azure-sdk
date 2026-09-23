@@ -26,7 +26,9 @@ type GetTeamOwnerOperationOptions struct {
 }
 
 func DefaultGetTeamOwnerOperationOptions() GetTeamOwnerOperationOptions {
-	return GetTeamOwnerOperationOptions{}
+	return GetTeamOwnerOperationOptions{
+		RetryFunc: client.RetryOn404ConsistencyFailureFunc,
+	}
 }
 
 func (o GetTeamOwnerOperationOptions) ToHeaders() *client.Headers {

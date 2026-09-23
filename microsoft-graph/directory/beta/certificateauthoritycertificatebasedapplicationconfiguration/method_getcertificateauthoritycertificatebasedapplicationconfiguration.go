@@ -26,7 +26,9 @@ type GetCertificateAuthorityCertificateBasedApplicationConfigurationOperationOpt
 }
 
 func DefaultGetCertificateAuthorityCertificateBasedApplicationConfigurationOperationOptions() GetCertificateAuthorityCertificateBasedApplicationConfigurationOperationOptions {
-	return GetCertificateAuthorityCertificateBasedApplicationConfigurationOperationOptions{}
+	return GetCertificateAuthorityCertificateBasedApplicationConfigurationOperationOptions{
+		RetryFunc: client.RetryOn404ConsistencyFailureFunc,
+	}
 }
 
 func (o GetCertificateAuthorityCertificateBasedApplicationConfigurationOperationOptions) ToHeaders() *client.Headers {

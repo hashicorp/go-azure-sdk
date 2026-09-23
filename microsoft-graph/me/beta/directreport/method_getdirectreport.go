@@ -28,7 +28,9 @@ type GetDirectReportOperationOptions struct {
 }
 
 func DefaultGetDirectReportOperationOptions() GetDirectReportOperationOptions {
-	return GetDirectReportOperationOptions{}
+	return GetDirectReportOperationOptions{
+		RetryFunc: client.RetryOn404ConsistencyFailureFunc,
+	}
 }
 
 func (o GetDirectReportOperationOptions) ToHeaders() *client.Headers {

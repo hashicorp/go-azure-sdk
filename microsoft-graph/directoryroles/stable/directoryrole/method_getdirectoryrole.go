@@ -26,7 +26,9 @@ type GetDirectoryRoleOperationOptions struct {
 }
 
 func DefaultGetDirectoryRoleOperationOptions() GetDirectoryRoleOperationOptions {
-	return GetDirectoryRoleOperationOptions{}
+	return GetDirectoryRoleOperationOptions{
+		RetryFunc: client.RetryOn404ConsistencyFailureFunc,
+	}
 }
 
 func (o GetDirectoryRoleOperationOptions) ToHeaders() *client.Headers {

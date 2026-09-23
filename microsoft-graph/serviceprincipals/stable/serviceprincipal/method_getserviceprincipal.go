@@ -26,7 +26,9 @@ type GetServicePrincipalOperationOptions struct {
 }
 
 func DefaultGetServicePrincipalOperationOptions() GetServicePrincipalOperationOptions {
-	return GetServicePrincipalOperationOptions{}
+	return GetServicePrincipalOperationOptions{
+		RetryFunc: client.RetryOn404ConsistencyFailureFunc,
+	}
 }
 
 func (o GetServicePrincipalOperationOptions) ToHeaders() *client.Headers {

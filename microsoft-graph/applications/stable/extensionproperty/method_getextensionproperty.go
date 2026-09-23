@@ -26,7 +26,9 @@ type GetExtensionPropertyOperationOptions struct {
 }
 
 func DefaultGetExtensionPropertyOperationOptions() GetExtensionPropertyOperationOptions {
-	return GetExtensionPropertyOperationOptions{}
+	return GetExtensionPropertyOperationOptions{
+		RetryFunc: client.RetryOn404ConsistencyFailureFunc,
+	}
 }
 
 func (o GetExtensionPropertyOperationOptions) ToHeaders() *client.Headers {

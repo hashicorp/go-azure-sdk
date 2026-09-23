@@ -26,7 +26,9 @@ type GetPermissionGrantOperationOptions struct {
 }
 
 func DefaultGetPermissionGrantOperationOptions() GetPermissionGrantOperationOptions {
-	return GetPermissionGrantOperationOptions{}
+	return GetPermissionGrantOperationOptions{
+		RetryFunc: client.RetryOn404ConsistencyFailureFunc,
+	}
 }
 
 func (o GetPermissionGrantOperationOptions) ToHeaders() *client.Headers {

@@ -26,7 +26,9 @@ type GetAdministrativeUnitOperationOptions struct {
 }
 
 func DefaultGetAdministrativeUnitOperationOptions() GetAdministrativeUnitOperationOptions {
-	return GetAdministrativeUnitOperationOptions{}
+	return GetAdministrativeUnitOperationOptions{
+		RetryFunc: client.RetryOn404ConsistencyFailureFunc,
+	}
 }
 
 func (o GetAdministrativeUnitOperationOptions) ToHeaders() *client.Headers {

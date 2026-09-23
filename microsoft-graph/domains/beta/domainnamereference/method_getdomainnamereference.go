@@ -27,7 +27,9 @@ type GetDomainNameReferenceOperationOptions struct {
 }
 
 func DefaultGetDomainNameReferenceOperationOptions() GetDomainNameReferenceOperationOptions {
-	return GetDomainNameReferenceOperationOptions{}
+	return GetDomainNameReferenceOperationOptions{
+		RetryFunc: client.RetryOn404ConsistencyFailureFunc,
+	}
 }
 
 func (o GetDomainNameReferenceOperationOptions) ToHeaders() *client.Headers {

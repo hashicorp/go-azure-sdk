@@ -26,7 +26,9 @@ type GetServicePrincipalCreationPolicyOperationOptions struct {
 }
 
 func DefaultGetServicePrincipalCreationPolicyOperationOptions() GetServicePrincipalCreationPolicyOperationOptions {
-	return GetServicePrincipalCreationPolicyOperationOptions{}
+	return GetServicePrincipalCreationPolicyOperationOptions{
+		RetryFunc: client.RetryOn404ConsistencyFailureFunc,
+	}
 }
 
 func (o GetServicePrincipalCreationPolicyOperationOptions) ToHeaders() *client.Headers {

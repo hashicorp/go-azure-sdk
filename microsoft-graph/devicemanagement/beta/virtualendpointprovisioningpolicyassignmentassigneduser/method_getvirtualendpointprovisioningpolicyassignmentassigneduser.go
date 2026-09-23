@@ -26,7 +26,9 @@ type GetVirtualEndpointProvisioningPolicyAssignmentAssignedUserOperationOptions 
 }
 
 func DefaultGetVirtualEndpointProvisioningPolicyAssignmentAssignedUserOperationOptions() GetVirtualEndpointProvisioningPolicyAssignmentAssignedUserOperationOptions {
-	return GetVirtualEndpointProvisioningPolicyAssignmentAssignedUserOperationOptions{}
+	return GetVirtualEndpointProvisioningPolicyAssignmentAssignedUserOperationOptions{
+		RetryFunc: client.RetryOn404ConsistencyFailureFunc,
+	}
 }
 
 func (o GetVirtualEndpointProvisioningPolicyAssignmentAssignedUserOperationOptions) ToHeaders() *client.Headers {

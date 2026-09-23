@@ -27,7 +27,9 @@ type GetHomeRealmDiscoveryPolicyAppliesToOperationOptions struct {
 }
 
 func DefaultGetHomeRealmDiscoveryPolicyAppliesToOperationOptions() GetHomeRealmDiscoveryPolicyAppliesToOperationOptions {
-	return GetHomeRealmDiscoveryPolicyAppliesToOperationOptions{}
+	return GetHomeRealmDiscoveryPolicyAppliesToOperationOptions{
+		RetryFunc: client.RetryOn404ConsistencyFailureFunc,
+	}
 }
 
 func (o GetHomeRealmDiscoveryPolicyAppliesToOperationOptions) ToHeaders() *client.Headers {

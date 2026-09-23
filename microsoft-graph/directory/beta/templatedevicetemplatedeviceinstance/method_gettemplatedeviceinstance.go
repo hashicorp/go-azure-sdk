@@ -26,7 +26,9 @@ type GetTemplateDeviceInstanceOperationOptions struct {
 }
 
 func DefaultGetTemplateDeviceInstanceOperationOptions() GetTemplateDeviceInstanceOperationOptions {
-	return GetTemplateDeviceInstanceOperationOptions{}
+	return GetTemplateDeviceInstanceOperationOptions{
+		RetryFunc: client.RetryOn404ConsistencyFailureFunc,
+	}
 }
 
 func (o GetTemplateDeviceInstanceOperationOptions) ToHeaders() *client.Headers {

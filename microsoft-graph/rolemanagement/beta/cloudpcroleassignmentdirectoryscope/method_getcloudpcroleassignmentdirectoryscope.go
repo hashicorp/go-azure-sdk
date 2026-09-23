@@ -27,7 +27,9 @@ type GetCloudPCRoleAssignmentDirectoryScopeOperationOptions struct {
 }
 
 func DefaultGetCloudPCRoleAssignmentDirectoryScopeOperationOptions() GetCloudPCRoleAssignmentDirectoryScopeOperationOptions {
-	return GetCloudPCRoleAssignmentDirectoryScopeOperationOptions{}
+	return GetCloudPCRoleAssignmentDirectoryScopeOperationOptions{
+		RetryFunc: client.RetryOn404ConsistencyFailureFunc,
+	}
 }
 
 func (o GetCloudPCRoleAssignmentDirectoryScopeOperationOptions) ToHeaders() *client.Headers {

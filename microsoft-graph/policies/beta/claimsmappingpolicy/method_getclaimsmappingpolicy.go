@@ -26,7 +26,9 @@ type GetClaimsMappingPolicyOperationOptions struct {
 }
 
 func DefaultGetClaimsMappingPolicyOperationOptions() GetClaimsMappingPolicyOperationOptions {
-	return GetClaimsMappingPolicyOperationOptions{}
+	return GetClaimsMappingPolicyOperationOptions{
+		RetryFunc: client.RetryOn404ConsistencyFailureFunc,
+	}
 }
 
 func (o GetClaimsMappingPolicyOperationOptions) ToHeaders() *client.Headers {

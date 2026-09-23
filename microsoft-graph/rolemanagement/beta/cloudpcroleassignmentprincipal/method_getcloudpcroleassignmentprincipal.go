@@ -27,7 +27,9 @@ type GetCloudPCRoleAssignmentPrincipalOperationOptions struct {
 }
 
 func DefaultGetCloudPCRoleAssignmentPrincipalOperationOptions() GetCloudPCRoleAssignmentPrincipalOperationOptions {
-	return GetCloudPCRoleAssignmentPrincipalOperationOptions{}
+	return GetCloudPCRoleAssignmentPrincipalOperationOptions{
+		RetryFunc: client.RetryOn404ConsistencyFailureFunc,
+	}
 }
 
 func (o GetCloudPCRoleAssignmentPrincipalOperationOptions) ToHeaders() *client.Headers {

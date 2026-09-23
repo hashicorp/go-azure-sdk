@@ -26,7 +26,9 @@ type GetAuthorizationPolicyOperationOptions struct {
 }
 
 func DefaultGetAuthorizationPolicyOperationOptions() GetAuthorizationPolicyOperationOptions {
-	return GetAuthorizationPolicyOperationOptions{}
+	return GetAuthorizationPolicyOperationOptions{
+		RetryFunc: client.RetryOn404ConsistencyFailureFunc,
+	}
 }
 
 func (o GetAuthorizationPolicyOperationOptions) ToHeaders() *client.Headers {

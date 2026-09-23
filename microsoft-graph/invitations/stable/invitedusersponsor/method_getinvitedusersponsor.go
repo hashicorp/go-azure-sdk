@@ -27,7 +27,9 @@ type GetInvitedUserSponsorOperationOptions struct {
 }
 
 func DefaultGetInvitedUserSponsorOperationOptions() GetInvitedUserSponsorOperationOptions {
-	return GetInvitedUserSponsorOperationOptions{}
+	return GetInvitedUserSponsorOperationOptions{
+		RetryFunc: client.RetryOn404ConsistencyFailureFunc,
+	}
 }
 
 func (o GetInvitedUserSponsorOperationOptions) ToHeaders() *client.Headers {

@@ -27,7 +27,9 @@ type GetDeletedItemOperationOptions struct {
 }
 
 func DefaultGetDeletedItemOperationOptions() GetDeletedItemOperationOptions {
-	return GetDeletedItemOperationOptions{}
+	return GetDeletedItemOperationOptions{
+		RetryFunc: client.RetryOn404ConsistencyFailureFunc,
+	}
 }
 
 func (o GetDeletedItemOperationOptions) ToHeaders() *client.Headers {

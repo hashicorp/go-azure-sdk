@@ -27,7 +27,9 @@ type GetDeviceManagementRoleAssignmentDirectoryScopeOperationOptions struct {
 }
 
 func DefaultGetDeviceManagementRoleAssignmentDirectoryScopeOperationOptions() GetDeviceManagementRoleAssignmentDirectoryScopeOperationOptions {
-	return GetDeviceManagementRoleAssignmentDirectoryScopeOperationOptions{}
+	return GetDeviceManagementRoleAssignmentDirectoryScopeOperationOptions{
+		RetryFunc: client.RetryOn404ConsistencyFailureFunc,
+	}
 }
 
 func (o GetDeviceManagementRoleAssignmentDirectoryScopeOperationOptions) ToHeaders() *client.Headers {

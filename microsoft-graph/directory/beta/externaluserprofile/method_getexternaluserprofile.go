@@ -26,7 +26,9 @@ type GetExternalUserProfileOperationOptions struct {
 }
 
 func DefaultGetExternalUserProfileOperationOptions() GetExternalUserProfileOperationOptions {
-	return GetExternalUserProfileOperationOptions{}
+	return GetExternalUserProfileOperationOptions{
+		RetryFunc: client.RetryOn404ConsistencyFailureFunc,
+	}
 }
 
 func (o GetExternalUserProfileOperationOptions) ToHeaders() *client.Headers {

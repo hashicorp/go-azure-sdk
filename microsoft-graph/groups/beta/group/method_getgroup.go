@@ -26,7 +26,9 @@ type GetGroupOperationOptions struct {
 }
 
 func DefaultGetGroupOperationOptions() GetGroupOperationOptions {
-	return GetGroupOperationOptions{}
+	return GetGroupOperationOptions{
+		RetryFunc: client.RetryOn404ConsistencyFailureFunc,
+	}
 }
 
 func (o GetGroupOperationOptions) ToHeaders() *client.Headers {

@@ -27,7 +27,9 @@ type GetDirectoryObjectOperationOptions struct {
 }
 
 func DefaultGetDirectoryObjectOperationOptions() GetDirectoryObjectOperationOptions {
-	return GetDirectoryObjectOperationOptions{}
+	return GetDirectoryObjectOperationOptions{
+		RetryFunc: client.RetryOn404ConsistencyFailureFunc,
+	}
 }
 
 func (o GetDirectoryObjectOperationOptions) ToHeaders() *client.Headers {

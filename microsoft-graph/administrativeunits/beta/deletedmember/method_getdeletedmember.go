@@ -27,7 +27,9 @@ type GetDeletedMemberOperationOptions struct {
 }
 
 func DefaultGetDeletedMemberOperationOptions() GetDeletedMemberOperationOptions {
-	return GetDeletedMemberOperationOptions{}
+	return GetDeletedMemberOperationOptions{
+		RetryFunc: client.RetryOn404ConsistencyFailureFunc,
+	}
 }
 
 func (o GetDeletedMemberOperationOptions) ToHeaders() *client.Headers {

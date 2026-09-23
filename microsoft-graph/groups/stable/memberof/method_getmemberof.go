@@ -28,7 +28,9 @@ type GetMemberOfOperationOptions struct {
 }
 
 func DefaultGetMemberOfOperationOptions() GetMemberOfOperationOptions {
-	return GetMemberOfOperationOptions{}
+	return GetMemberOfOperationOptions{
+		RetryFunc: client.RetryOn404ConsistencyFailureFunc,
+	}
 }
 
 func (o GetMemberOfOperationOptions) ToHeaders() *client.Headers {

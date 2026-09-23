@@ -27,7 +27,9 @@ type GetCreatedObjectOperationOptions struct {
 }
 
 func DefaultGetCreatedObjectOperationOptions() GetCreatedObjectOperationOptions {
-	return GetCreatedObjectOperationOptions{}
+	return GetCreatedObjectOperationOptions{
+		RetryFunc: client.RetryOn404ConsistencyFailureFunc,
+	}
 }
 
 func (o GetCreatedObjectOperationOptions) ToHeaders() *client.Headers {

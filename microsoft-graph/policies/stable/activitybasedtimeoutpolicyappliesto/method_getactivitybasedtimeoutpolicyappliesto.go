@@ -27,7 +27,9 @@ type GetActivityBasedTimeoutPolicyAppliesToOperationOptions struct {
 }
 
 func DefaultGetActivityBasedTimeoutPolicyAppliesToOperationOptions() GetActivityBasedTimeoutPolicyAppliesToOperationOptions {
-	return GetActivityBasedTimeoutPolicyAppliesToOperationOptions{}
+	return GetActivityBasedTimeoutPolicyAppliesToOperationOptions{
+		RetryFunc: client.RetryOn404ConsistencyFailureFunc,
+	}
 }
 
 func (o GetActivityBasedTimeoutPolicyAppliesToOperationOptions) ToHeaders() *client.Headers {

@@ -27,7 +27,9 @@ type GetDefenderRoleAssignmentPrincipalOperationOptions struct {
 }
 
 func DefaultGetDefenderRoleAssignmentPrincipalOperationOptions() GetDefenderRoleAssignmentPrincipalOperationOptions {
-	return GetDefenderRoleAssignmentPrincipalOperationOptions{}
+	return GetDefenderRoleAssignmentPrincipalOperationOptions{
+		RetryFunc: client.RetryOn404ConsistencyFailureFunc,
+	}
 }
 
 func (o GetDefenderRoleAssignmentPrincipalOperationOptions) ToHeaders() *client.Headers {

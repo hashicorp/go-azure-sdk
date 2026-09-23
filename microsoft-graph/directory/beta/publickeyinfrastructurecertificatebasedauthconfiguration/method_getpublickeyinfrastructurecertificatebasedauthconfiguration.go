@@ -26,7 +26,9 @@ type GetPublicKeyInfrastructureCertificateBasedAuthConfigurationOperationOptions
 }
 
 func DefaultGetPublicKeyInfrastructureCertificateBasedAuthConfigurationOperationOptions() GetPublicKeyInfrastructureCertificateBasedAuthConfigurationOperationOptions {
-	return GetPublicKeyInfrastructureCertificateBasedAuthConfigurationOperationOptions{}
+	return GetPublicKeyInfrastructureCertificateBasedAuthConfigurationOperationOptions{
+		RetryFunc: client.RetryOn404ConsistencyFailureFunc,
+	}
 }
 
 func (o GetPublicKeyInfrastructureCertificateBasedAuthConfigurationOperationOptions) ToHeaders() *client.Headers {

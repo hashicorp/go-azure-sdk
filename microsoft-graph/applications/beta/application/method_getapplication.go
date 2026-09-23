@@ -26,7 +26,9 @@ type GetApplicationOperationOptions struct {
 }
 
 func DefaultGetApplicationOperationOptions() GetApplicationOperationOptions {
-	return GetApplicationOperationOptions{}
+	return GetApplicationOperationOptions{
+		RetryFunc: client.RetryOn404ConsistencyFailureFunc,
+	}
 }
 
 func (o GetApplicationOperationOptions) ToHeaders() *client.Headers {

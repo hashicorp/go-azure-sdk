@@ -26,7 +26,9 @@ type GetChatPermissionGrantOperationOptions struct {
 }
 
 func DefaultGetChatPermissionGrantOperationOptions() GetChatPermissionGrantOperationOptions {
-	return GetChatPermissionGrantOperationOptions{}
+	return GetChatPermissionGrantOperationOptions{
+		RetryFunc: client.RetryOn404ConsistencyFailureFunc,
+	}
 }
 
 func (o GetChatPermissionGrantOperationOptions) ToHeaders() *client.Headers {
