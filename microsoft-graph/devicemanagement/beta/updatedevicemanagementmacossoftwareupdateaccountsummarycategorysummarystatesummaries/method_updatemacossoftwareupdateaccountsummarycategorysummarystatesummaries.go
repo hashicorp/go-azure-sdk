@@ -16,25 +16,12 @@ import (
 type UpdateMacOSSoftwareUpdateAccountSummaryCategorySummaryStateSummariesOperationResponse struct {
 	HttpResponse *http.Response
 	OData        *odata.OData
-	Model        *[]beta.MacOSSoftwareUpdateStateSummary
-}
-
-type UpdateMacOSSoftwareUpdateAccountSummaryCategorySummaryStateSummariesCompleteResult struct {
-	LatestHttpResponse *http.Response
-	Items              []beta.MacOSSoftwareUpdateStateSummary
+	Model        *beta.MacOSSoftwareUpdateStateSummary
 }
 
 type UpdateMacOSSoftwareUpdateAccountSummaryCategorySummaryStateSummariesOperationOptions struct {
-	Count     *bool
-	Expand    *odata.Expand
-	Filter    *string
 	Metadata  *odata.Metadata
-	OrderBy   *odata.OrderBy
 	RetryFunc client.RequestRetryFunc
-	Search    *string
-	Select    *[]string
-	Skip      *int64
-	Top       *int64
 }
 
 func DefaultUpdateMacOSSoftwareUpdateAccountSummaryCategorySummaryStateSummariesOperationOptions() UpdateMacOSSoftwareUpdateAccountSummaryCategorySummaryStateSummariesOperationOptions {
@@ -49,32 +36,8 @@ func (o UpdateMacOSSoftwareUpdateAccountSummaryCategorySummaryStateSummariesOper
 
 func (o UpdateMacOSSoftwareUpdateAccountSummaryCategorySummaryStateSummariesOperationOptions) ToOData() *odata.Query {
 	out := odata.Query{}
-	if o.Count != nil {
-		out.Count = *o.Count
-	}
-	if o.Expand != nil {
-		out.Expand = *o.Expand
-	}
-	if o.Filter != nil {
-		out.Filter = *o.Filter
-	}
 	if o.Metadata != nil {
 		out.Metadata = *o.Metadata
-	}
-	if o.OrderBy != nil {
-		out.OrderBy = *o.OrderBy
-	}
-	if o.Search != nil {
-		out.Search = *o.Search
-	}
-	if o.Select != nil {
-		out.Select = *o.Select
-	}
-	if o.Skip != nil {
-		out.Skip = int(*o.Skip)
-	}
-	if o.Top != nil {
-		out.Top = int(*o.Top)
 	}
 	return &out
 }
@@ -85,29 +48,19 @@ func (o UpdateMacOSSoftwareUpdateAccountSummaryCategorySummaryStateSummariesOper
 	return &out
 }
 
-type UpdateMacOSSoftwareUpdateAccountSummaryCategorySummaryStateSummariesCustomPager struct {
-	NextLink *odata.Link `json:"@odata.nextLink"`
-}
-
-func (p *UpdateMacOSSoftwareUpdateAccountSummaryCategorySummaryStateSummariesCustomPager) NextPageLink() *odata.Link {
-	defer func() {
-		p.NextLink = nil
-	}()
-
-	return p.NextLink
-}
-
-// UpdateMacOSSoftwareUpdateAccountSummaryCategorySummaryStateSummaries - Get updateStateSummaries from
-// deviceManagement. Summary of the update states.
-func (c UpdateDeviceManagementMacOSSoftwareUpdateAccountSummaryCategorySummaryStateSummariesClient) UpdateMacOSSoftwareUpdateAccountSummaryCategorySummaryStateSummaries(ctx context.Context, id beta.DeviceManagementMacOSSoftwareUpdateAccountSummaryIdCategorySummaryId, options UpdateMacOSSoftwareUpdateAccountSummaryCategorySummaryStateSummariesOperationOptions) (result UpdateMacOSSoftwareUpdateAccountSummaryCategorySummaryStateSummariesOperationResponse, err error) {
+// UpdateMacOSSoftwareUpdateAccountSummaryCategorySummaryStateSummaries - Create new navigation property to
+// updateStateSummaries for deviceManagement
+func (c UpdateDeviceManagementMacOSSoftwareUpdateAccountSummaryCategorySummaryStateSummariesClient) UpdateMacOSSoftwareUpdateAccountSummaryCategorySummaryStateSummaries(ctx context.Context, id beta.DeviceManagementMacOSSoftwareUpdateAccountSummaryIdCategorySummaryId, input beta.MacOSSoftwareUpdateStateSummary, options UpdateMacOSSoftwareUpdateAccountSummaryCategorySummaryStateSummariesOperationOptions) (result UpdateMacOSSoftwareUpdateAccountSummaryCategorySummaryStateSummariesOperationResponse, err error) {
 	opts := client.RequestOptions{
 		ContentType: "application/json; charset=utf-8",
 		ExpectedStatusCodes: []int{
+			http.StatusAccepted,
+			http.StatusCreated,
+			http.StatusNoContent,
 			http.StatusOK,
 		},
-		HttpMethod:    http.MethodGet,
+		HttpMethod:    http.MethodPost,
 		OptionsObject: options,
-		Pager:         &UpdateMacOSSoftwareUpdateAccountSummaryCategorySummaryStateSummariesCustomPager{},
 		Path:          fmt.Sprintf("%s/updateStateSummaries", id.ID()),
 		RetryFunc:     options.RetryFunc,
 	}
@@ -117,8 +70,12 @@ func (c UpdateDeviceManagementMacOSSoftwareUpdateAccountSummaryCategorySummarySt
 		return
 	}
 
+	if err = req.Marshal(input); err != nil {
+		return
+	}
+
 	var resp *client.Response
-	resp, err = req.ExecutePaged(ctx)
+	resp, err = req.Execute(ctx)
 	if resp != nil {
 		result.OData = resp.OData
 		result.HttpResponse = resp.Response
@@ -127,44 +84,11 @@ func (c UpdateDeviceManagementMacOSSoftwareUpdateAccountSummaryCategorySummarySt
 		return
 	}
 
-	var values struct {
-		Values *[]beta.MacOSSoftwareUpdateStateSummary `json:"value"`
-	}
-	if err = resp.Unmarshal(&values); err != nil {
+	var model beta.MacOSSoftwareUpdateStateSummary
+	result.Model = &model
+	if err = resp.Unmarshal(result.Model); err != nil {
 		return
 	}
 
-	result.Model = values.Values
-
-	return
-}
-
-// UpdateMacOSSoftwareUpdateAccountSummaryCategorySummaryStateSummariesComplete retrieves all the results into a single object
-func (c UpdateDeviceManagementMacOSSoftwareUpdateAccountSummaryCategorySummaryStateSummariesClient) UpdateMacOSSoftwareUpdateAccountSummaryCategorySummaryStateSummariesComplete(ctx context.Context, id beta.DeviceManagementMacOSSoftwareUpdateAccountSummaryIdCategorySummaryId, options UpdateMacOSSoftwareUpdateAccountSummaryCategorySummaryStateSummariesOperationOptions) (UpdateMacOSSoftwareUpdateAccountSummaryCategorySummaryStateSummariesCompleteResult, error) {
-	return c.UpdateMacOSSoftwareUpdateAccountSummaryCategorySummaryStateSummariesCompleteMatchingPredicate(ctx, id, options, MacOSSoftwareUpdateStateSummaryOperationPredicate{})
-}
-
-// UpdateMacOSSoftwareUpdateAccountSummaryCategorySummaryStateSummariesCompleteMatchingPredicate retrieves all the results and then applies the predicate
-func (c UpdateDeviceManagementMacOSSoftwareUpdateAccountSummaryCategorySummaryStateSummariesClient) UpdateMacOSSoftwareUpdateAccountSummaryCategorySummaryStateSummariesCompleteMatchingPredicate(ctx context.Context, id beta.DeviceManagementMacOSSoftwareUpdateAccountSummaryIdCategorySummaryId, options UpdateMacOSSoftwareUpdateAccountSummaryCategorySummaryStateSummariesOperationOptions, predicate MacOSSoftwareUpdateStateSummaryOperationPredicate) (result UpdateMacOSSoftwareUpdateAccountSummaryCategorySummaryStateSummariesCompleteResult, err error) {
-	items := make([]beta.MacOSSoftwareUpdateStateSummary, 0)
-
-	resp, err := c.UpdateMacOSSoftwareUpdateAccountSummaryCategorySummaryStateSummaries(ctx, id, options)
-	if err != nil {
-		result.LatestHttpResponse = resp.HttpResponse
-		err = fmt.Errorf("loading results: %+v", err)
-		return
-	}
-	if resp.Model != nil {
-		for _, v := range *resp.Model {
-			if predicate.Matches(v) {
-				items = append(items, v)
-			}
-		}
-	}
-
-	result = UpdateMacOSSoftwareUpdateAccountSummaryCategorySummaryStateSummariesCompleteResult{
-		LatestHttpResponse: resp.HttpResponse,
-		Items:              items,
-	}
 	return
 }

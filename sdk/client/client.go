@@ -11,7 +11,7 @@ import (
 	"fmt"
 	"io"
 	"math"
-	"math/rand"
+	"math/rand/v2"
 	"net/http"
 	"net/url"
 	"slices"
@@ -857,14 +857,18 @@ func (c *Client) retryableClient(ctx context.Context, checkRetry retryablehttp.C
 		// Default exponential backoff
 		mult := math.Pow(2, float64(attemptNum)) * float64(min)
 		sleep := time.Duration(mult)
-
-		if c.EnableRetryJitter {
-			jitter := time.Duration(rand.Int63n(int64(sleep)/2)) - time.Duration(int64(sleep)/4)
-			sleep += jitter
-		}
-
 		if float64(sleep) != mult || sleep > max {
 			sleep = max
+		}
+
+		if c.EnableRetryJitter {
+			if half := int64(sleep) / 2; half > 0 {
+				jitter := time.Duration(rand.Int64N(half)) - time.Duration(half/2)
+				sleep += jitter
+				if sleep > max {
+					sleep = max
+				}
+			}
 		}
 		return sleep
 	}

@@ -13,6 +13,7 @@ import (
 	"fmt"
 	"io"
 	"log"
+	"math"
 	"net"
 	"net/http"
 	"net/http/httptest"
@@ -1151,5 +1152,56 @@ func TestExecute_SurfacesRetryFuncError(t *testing.T) {
 	}
 	if !strings.Contains(err.Error(), "The Resource Provider was not registered") {
 		t.Fatalf("expected RetryFunc error to be surfaced, got %q", err.Error())
+	}
+}
+
+func TestClient_EnableRetryJitter(t *testing.T) {
+	c := NewClient("http://localhost", "testService", "v1.0")
+	c.EnableRetryJitter = true
+	r := c.retryableClient(context.Background(), nil)
+
+	minWait := 1 * time.Second
+	maxWait := 61 * time.Second
+
+	for attempt := 0; attempt <= 4; attempt++ {
+		base := time.Duration(math.Pow(2, float64(attempt)) * float64(minWait))
+		low := base - base/4
+		high := base + base/4
+		if high > maxWait {
+			high = maxWait
+		}
+
+		sawVariance := false
+		var first time.Duration
+		for i := 0; i < 50; i++ {
+			got := r.Backoff(minWait, maxWait, attempt, nil)
+			if got < low || got > high {
+				t.Fatalf("attempt %d: backoff %v outside expected jitter range [%v, %v]", attempt, got, low, high)
+			}
+			if i == 0 {
+				first = got
+			} else if got != first {
+				sawVariance = true
+			}
+		}
+		if !sawVariance {
+			t.Fatalf("attempt %d: expected jittered backoff to vary across samples, always got %v", attempt, first)
+		}
+	}
+
+	// Ensure post-jitter duration never exceeds maxWait
+	for i := 0; i < 100; i++ {
+		got := r.Backoff(minWait, maxWait, 10, nil)
+		if got < maxWait-maxWait/4 || got > maxWait {
+			t.Fatalf("high attempt: backoff %v outside expected range [%v, %v]", got, maxWait-maxWait/4, maxWait)
+		}
+	}
+
+	// Edge cases: sub-2ns minWait and large attemptNum overflow must not panic
+	if got := r.Backoff(1*time.Nanosecond, maxWait, 0, nil); got != 1*time.Nanosecond {
+		t.Fatalf("expected 1ns backoff for 1ns minWait, got %v", got)
+	}
+	if got := r.Backoff(minWait, maxWait, 64, nil); got > maxWait || got < maxWait-maxWait/4 {
+		t.Fatalf("overflow attempt: backoff %v outside expected range [%v, %v]", got, maxWait-maxWait/4, maxWait)
 	}
 }
