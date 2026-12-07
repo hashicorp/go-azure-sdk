@@ -1,16 +1,64 @@
+---
 name: "Pull Request Labeler"
-on:
-  pull_request_target:
+
+# Labels a PR once, when it is opened, from .github/labeler.yml on main. Once only, to work around
+# https://github.com/actions/labeler/issues/624 (avoid unwanted label removal).
+#
+# Runs after "Pull Request Opened" (pr-opened.yaml), which says which PR it was. GitHub blocks pull_request_target by default in public
+# repositories, and a PR from a fork cannot write to itself, so the label is added from here. No code from the PR is checked out or run.
+
+# workflow_run is needed for write access on fork PRs, which pull_request cannot provide
+on:  # zizmor: ignore[dangerous-triggers]
+  workflow_run:
+    workflows:
+      - "Pull Request Opened"
     types:
-      - opened # run once per PR to work around https://github.com/actions/labeler/issues/624 (avoid unwanted label removal)
+      - completed
+
+permissions: {}
 
 jobs:
   triage:
+    if: github.event.workflow_run.conclusion == 'success'
     permissions:
+      actions: read
       contents: read
       pull-requests: write
     runs-on: ubuntu-latest
     steps:
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: pr
+          path: pr
+          run-id: ${{ github.event.workflow_run.id }}
+          github-token: ${{ github.token }}
+
+      # the artifact is written by the PR's own run, so the PR it names is only believed when it comes from the same fork and branch as that run
+      - id: pr
+        name: "Read the PR number and check the PR"
+        run: |
+          set -euo pipefail
+
+          pr_number="$(cat pr/number.txt)"
+          if [[ ! "${pr_number}" =~ ^[0-9]+$ ]]; then
+            echo "::warning::the artifact does not name a PR, nothing to do"
+            exit 0
+          fi
+
+          pr_head="$(gh api "repos/${GITHUB_REPOSITORY}/pulls/${pr_number}" --jq '"\(.head.repo.full_name):\(.head.ref)"')"
+          if [[ "${pr_head}" != "${RUN_HEAD_REPOSITORY}:${RUN_HEAD_BRANCH}" ]]; then
+            echo "::warning::PR #${pr_number} is from ${pr_head}, but this run was for ${RUN_HEAD_REPOSITORY}:${RUN_HEAD_BRANCH}, nothing to do"
+            exit 0
+          fi
+
+          echo "number=${pr_number}" >> "${GITHUB_OUTPUT}"
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_HEAD_REPOSITORY: ${{ github.event.workflow_run.head_repository.full_name }}
+          RUN_HEAD_BRANCH: ${{ github.event.workflow_run.head_branch }}
+
       - uses: actions/labeler@8558fd74291d67161a8a78ce36a881fa63b766a9 # v5.0.0
+        if: steps.pr.outputs.number != ''
         with:
           repo-token: "${{ secrets.GITHUB_TOKEN }}"
+          pr-number: ${{ steps.pr.outputs.number }}

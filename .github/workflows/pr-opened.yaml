@@ -1,0 +1,28 @@
+---
+name: Pull Request Opened
+
+# Untrusted half of the PR labeller: when a PR is opened, saves which PR it was. pr-labeler.yaml reads it and adds the labels, as a PR from a
+# fork cannot write to itself. That workflow's workflow_run trigger matches the display name above, so renaming it breaks the labeller.
+
+on:
+  pull_request:
+    types: ['opened']
+
+permissions: {}
+
+jobs:
+  save-pr-number:
+    runs-on: ubuntu-latest
+    steps:
+      - name: "Save the PR number"
+        run: |
+          mkdir -p pr
+          echo "${PR_NUMBER}" > pr/number.txt
+        env:
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: pr
+          path: pr
+          retention-days: 1
