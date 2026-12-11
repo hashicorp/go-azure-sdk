@@ -1,6 +1,6 @@
 module github.com/hashicorp/go-azure-sdk/microsoft-graph
 
-go 1.26.10
+go 1.26.12
 
 require github.com/hashicorp/go-azure-sdk/sdk v0.20261120.1084759
 
@@ -10,7 +10,7 @@ require (
 	github.com/hashicorp/go-retryablehttp v0.7.8 // indirect
 	github.com/hashicorp/go-uuid v1.0.4 // indirect
 	github.com/hashicorp/go-version v1.9.0 // indirect
-	golang.org/x/crypto v0.58.0 // indirect
+	golang.org/x/crypto v0.61.0 // indirect
 	golang.org/x/oauth2 v0.37.0 // indirect
 	software.sslmate.com/src/go-pkcs12 v0.7.4 // indirect
 )
