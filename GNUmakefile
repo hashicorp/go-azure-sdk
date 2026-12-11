@@ -68,6 +68,14 @@ tools:
 		fi; \
 	fi
 
+update-go-version:
+	@if [ -z "$(VERSION)" ]; then \
+		echo "Error: VERSION is required."; \
+		echo "Usage: make update-go-version VERSION=1.26.12"; \
+		exit 1; \
+	fi
+	@./scripts/update-go-version.sh $(VERSION)
+
 validate-workflows:
 	@echo "==> Running workflow validation..."
 	@if command -v actionlint >/dev/null 2>&1; then \
@@ -107,4 +115,4 @@ test-workflow-act:
 	EVENT_NAME="$(or $(EVENT),pull_request)"; \
 	act "$$EVENT_NAME" -W "$(WORKFLOW)" $$JOB_FLAG $$ARCH_FLAG -P ubuntu-latest=catthehacker/ubuntu:act-latest $(ACT_ARGS)
 
-.PHONY: fmt imports prepare test test-ci test-ci-sdk test-ci-resource-manager test-ci-microsoft-graph test-ci-data-plane tools validate-workflows test-workflow-act
+.PHONY: fmt imports prepare test test-ci test-ci-sdk test-ci-resource-manager test-ci-microsoft-graph test-ci-data-plane tools update-go-version validate-workflows test-workflow-act
